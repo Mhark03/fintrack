@@ -103,7 +103,7 @@
           <i data-lucide="shield-check" class="w-4 h-4"></i>
         </span>
         <span class="text-xs sm:text-sm font-semibold tracking-wide">
-          Admin Editing Mode Active — <span class="text-emc-goldSoft font-normal">Click any "Edit" badge on the Logo, Departments, Campus Tour, or Portals to customize.</span>
+          Admin Editing Mode Active — <span class="text-emc-goldSoft font-normal">Click any "Edit" badge on the Logo, Spotlight, Departments, Campus Tour, or Portals to customize.</span>
         </span>
       </div>
       <div class="flex items-center gap-2.5">
@@ -281,24 +281,28 @@
           </div>
         </div>
 
-        <!-- Right Authentic Campus Feature Frame -->
+        <!-- Right Editable Campus Spotlight Frame -->
         <div class="lg:col-span-6">
           <div class="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-white/15 bg-white dark:bg-slate-900 shadow-xl">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
               <img 
                 id="heroFeaturedImg"
                 src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" 
                 alt="Eastern Mindoro College Main Campus Facade" 
                 class="w-full h-full object-cover"
               />
+              <button onclick="openSpotlightEditor()" class="admin-only hidden absolute top-3.5 right-3.5 px-3.5 py-1.5 rounded-lg bg-emc-gold text-emc-navy hover:bg-amber-400 font-bold text-xs shadow-lg flex items-center gap-1.5 transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span>Edit Spotlight</span>
+              </button>
             </div>
             <div class="p-5 sm:p-6 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-slate-100 dark:border-white/10">
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">Campus Spotlight</div>
-                <div class="font-serif font-bold text-lg text-emc-navy dark:text-white">EMC Main Academic & Administration Grounds</div>
+                <div id="spotlightLabel" class="text-[11px] font-bold uppercase tracking-wider text-emc-goldDark dark:text-emc-gold">Campus Spotlight</div>
+                <div id="spotlightTitle" class="font-serif font-bold text-lg text-emc-navy dark:text-white">EMC Main Academic & Administration Grounds</div>
               </div>
-              <a href="#campus-tour" class="shrink-0 text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
-                <span>Tour All Facilities</span>
+              <a id="spotlightLink" href="#campus-tour" class="shrink-0 text-xs font-bold text-emc-navy dark:text-emc-gold hover:underline flex items-center gap-1">
+                <span id="spotlightLinkText">Tour All Facilities</span>
                 <i data-lucide="chevron-right" class="w-4 h-4"></i>
               </a>
             </div>
@@ -595,7 +599,7 @@
           </div>
           <div>
             <h3 class="font-serif text-xl font-bold">EMC Site Admin Login</h3>
-            <p class="text-xs text-slate-300">Unlock editing for Logo, Departments, Tour & Portals</p>
+            <p class="text-xs text-slate-300">Unlock editing for Logo, Spotlight, Departments, Tour & Portals</p>
           </div>
         </div>
         <button onclick="closeLoginModal()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
@@ -604,8 +608,6 @@
       </div>
 
       <form id="adminLoginForm" class="p-6 space-y-4">
-       
-
         <div>
           <label class="block text-xs font-bold mb-1">Admin Username</label>
           <input type="text" id="adminUserInput" required placeholder="admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:border-emc-gold" />
@@ -675,6 +677,64 @@
           </button>
           <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
             Save Logo & Branding
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL B2: EDIT HERO / CAMPUS SPOTLIGHT MODAL              -->
+  <!-- ========================================================= -->
+  <div id="spotlightEditorModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-emc-navyDeep/80 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-emc-gold/40 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="bg-emc-navy p-5 text-white flex items-center justify-between border-b border-emc-gold/30">
+        <h3 class="font-serif text-xl font-bold">Edit Campus Spotlight</h3>
+        <button onclick="closeSpotlightEditor()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="spotlightEditorForm" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 aspect-[16/10] bg-slate-100 dark:bg-slate-800">
+          <img id="spotlightPreviewImg" src="" alt="Spotlight Preview" class="w-full h-full object-cover" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Upload Spotlight Photo</label>
+          <input type="file" id="spotlightFileInput" accept="image/*" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emc-navy file:text-white hover:file:bg-emc-royal cursor-pointer" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Or Paste Spotlight Photo URL</label>
+          <input type="url" id="spotlightUrlInput" placeholder="https://..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Spotlight Label</label>
+            <input type="text" id="spotlightLabelInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Action Link Text</label>
+            <input type="text" id="spotlightLinkTextInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Spotlight Title</label>
+          <input type="text" id="spotlightTitleInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Destination Link (e.g. #campus-tour or https://...)</label>
+          <input type="text" id="spotlightLinkInput" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm" />
+        </div>
+
+        <div class="flex justify-end gap-3 pt-2">
+          <button type="button" onclick="closeSpotlightEditor()" class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold">Cancel</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emc-gold hover:bg-amber-400 text-emc-navy font-bold text-xs sm:text-sm">
+            Save Spotlight
           </button>
         </div>
       </form>
@@ -1073,7 +1133,7 @@
         renderCampusTour();
         renderPortals();
         updateAdminUI();
-        showToast('Admin Editing Mode enabled. You can now edit photos, logo, and campus tour.');
+        showToast('Admin Editing Mode enabled. You can now edit photos, logo, spotlight, and campus tour.');
       } else {
         document.getElementById('loginErrorMsg').classList.remove('hidden');
       }
@@ -1195,6 +1255,122 @@
       closeLogoEditor();
       showToast('Restored default EMC institutional crest.');
     }
+
+    // ===========================================================
+    // 3B. EDITABLE CAMPUS SPOTLIGHT
+    // ===========================================================
+    const defaultSpotlight = {
+      image: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80',
+      label: 'Campus Spotlight',
+      title: 'EMC Main Academic & Administration Grounds',
+      linkText: 'Tour All Facilities',
+      linkUrl: '#campus-tour'
+    };
+
+    let spotlightState = { ...defaultSpotlight };
+
+    function initSpotlight() {
+      try {
+        const saved = localStorage.getItem('emc_spotlight_v1');
+        if (saved) spotlightState = { ...defaultSpotlight, ...JSON.parse(saved) };
+      } catch (e) {}
+      applySpotlight();
+    }
+
+    function applySpotlight() {
+      const imgEl = document.getElementById('heroFeaturedImg');
+      const labelEl = document.getElementById('spotlightLabel');
+      const titleEl = document.getElementById('spotlightTitle');
+      const linkTextEl = document.getElementById('spotlightLinkText');
+      const linkEl = document.getElementById('spotlightLink');
+
+      if (imgEl) {
+        imgEl.src = spotlightState.image;
+        imgEl.alt = spotlightState.title;
+      }
+      if (labelEl) labelEl.textContent = spotlightState.label;
+      if (titleEl) titleEl.textContent = spotlightState.title;
+      if (linkTextEl) linkTextEl.textContent = spotlightState.linkText;
+      if (linkEl) {
+        linkEl.href = spotlightState.linkUrl || '#campus-tour';
+        if (spotlightState.linkUrl && spotlightState.linkUrl.startsWith('http')) {
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+        } else {
+          linkEl.removeAttribute('target');
+          linkEl.removeAttribute('rel');
+        }
+      }
+    }
+
+    function openSpotlightEditor() {
+      if (!isAdmin) return;
+      const previewImg = document.getElementById('spotlightPreviewImg');
+      previewImg.src = spotlightState.image;
+      delete previewImg.dataset.pendingImage;
+
+      document.getElementById('spotlightFileInput').value = '';
+      document.getElementById('spotlightUrlInput').value = spotlightState.image.startsWith('data:') ? '' : spotlightState.image;
+      document.getElementById('spotlightLabelInput').value = spotlightState.label;
+      document.getElementById('spotlightLinkTextInput').value = spotlightState.linkText;
+      document.getElementById('spotlightTitleInput').value = spotlightState.title;
+      document.getElementById('spotlightLinkInput').value = spotlightState.linkUrl;
+
+      const modal = document.getElementById('spotlightEditorModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpotlightEditor() {
+      const modal = document.getElementById('spotlightEditorModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('spotlightFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 1100, 0.8);
+        const imgEl = document.getElementById('spotlightPreviewImg');
+        imgEl.src = compressed;
+        imgEl.dataset.pendingImage = compressed;
+      } catch (err) {
+        showToast('Could not process spotlight photo.');
+      }
+    });
+
+    document.getElementById('spotlightEditorForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!isAdmin) return;
+      const previewImg = document.getElementById('spotlightPreviewImg');
+      const urlVal = document.getElementById('spotlightUrlInput').value.trim();
+
+      let finalImage = spotlightState.image;
+      if (previewImg.dataset.pendingImage) {
+        finalImage = previewImg.dataset.pendingImage;
+      } else if (urlVal) {
+        finalImage = urlVal;
+      }
+
+      spotlightState = {
+        image: finalImage,
+        label: document.getElementById('spotlightLabelInput').value.trim() || defaultSpotlight.label,
+        title: document.getElementById('spotlightTitleInput').value.trim() || defaultSpotlight.title,
+        linkText: document.getElementById('spotlightLinkTextInput').value.trim() || defaultSpotlight.linkText,
+        linkUrl: document.getElementById('spotlightLinkInput').value.trim() || defaultSpotlight.linkUrl
+      };
+
+      try {
+        localStorage.setItem('emc_spotlight_v1', JSON.stringify(spotlightState));
+      } catch (err) {
+        showToast('Storage limit reached. Try uploading a smaller photo.');
+      }
+
+      applySpotlight();
+      closeSpotlightEditor();
+      showToast('Campus Spotlight updated.');
+    });
 
     // ===========================================================
     // 4. EDITABLE DEPARTMENTS & PROGRAMS (BSIS, BSCRIM, ETC.)
@@ -1988,12 +2164,15 @@
     // ===========================================================
     function confirmResetAll() {
       localStorage.removeItem('emc_branding_v2');
+      localStorage.removeItem('emc_spotlight_v1');
       localStorage.removeItem('emc_programs_v2');
       localStorage.removeItem('emc_campus_tour_v2');
       localStorage.removeItem('emc_custom_portals_v2');
 
       brandingState = { logoUrl: '', title: 'Eastern Mindoro College', subtitle: 'Incorporated • Est. 1945' };
+      spotlightState = { ...defaultSpotlight };
       applyBranding();
+      applySpotlight();
       initPrograms();
       initCampusTour();
       initPortals();
@@ -2120,6 +2299,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       initBranding();
+      initSpotlight();
       initPrograms();
       initCampusTour();
       initPortals();
